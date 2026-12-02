@@ -8,9 +8,9 @@ title: User Profile Fields Used by Iterable
 source_url: https://support.iterable.com/hc/articles/217744303
 source_repo: Iterable/iterable-docs
 source_path: docs/audience-management/users-and-user-profiles/user-profile-fields-used-by-iterable/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: 7cc2d8d3cdada32fe6b70a75e16e0ca17fb6039a
-fetched_at: 2026-10-22T13:16:38.686Z
+source_ref: c3b011d3e6698cc6b92e7eea77d67f9d5fa2b106
+source_sha: 18b6ac7622ddc9ccac395b9456f493201ee04dd1
+fetched_at: 2026-12-02T18:28:02.118Z
 summary: User profiles in Iterable contain various fields that Iterable uses for
   specific purposes. This document describes these fields and their meanings.
 ---
@@ -147,7 +147,7 @@ An object containing information related to [Iterable AI](https://support.iterab
 Its `brandAffinityLabel` field represents the contact's level of engagement
 with your brand, as determined by [Brand Affinity™](https://support.iterable.com/hc/articles/360052990191).
 Its `predictiveGoals` field provides user conversion scores for goals that are
-created in Iterable's [Predictive Goals](https://support.iterable.com/hc/articles/5026416447636#view-a-user-s-conversion-scores).
+created in Iterable's [Predictive Audiences](https://support.iterable.com/hc/articles/5026416447636#view-a-user-s-conversion-scores).
 
 ### `itblUserId`
 
