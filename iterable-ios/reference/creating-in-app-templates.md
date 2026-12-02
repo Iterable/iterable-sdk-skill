@@ -8,9 +8,9 @@ title: Creating In-App Templates
 source_url: https://support.iterable.com/hc/articles/360044425951
 source_repo: Iterable/iterable-docs
 source_path: docs/sending-messages-by-channel/in-app/creating-in-app-templates/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: c7cea2ccfae284b7342672e4fc6d4c595665e855
-fetched_at: 2026-10-22T13:16:37.035Z
+source_ref: d5c21d54e8ce11c4c27d2527d17d6abb07c52835
+source_sha: 6909e09d508d03fb149a31a046e38297299232bb
+fetched_at: 2026-12-02T18:48:03.824Z
 summary: In-app templates are message blueprints that you can reuse across
   multiple in-app message campaigns, which users can view as they're using your
   mobile apps or websites. They can contain text, buttons, links, and images,
@@ -328,7 +328,7 @@ Some other things you can do with this JSON data:
 You can customize raw JSON with Handlebars expressions, which output different
 content for different users. To verify that your raw JSON works as expected, click 
 **Preview** and scroll to the bottom of the page. As you load data for different
-users, this preview updates. For more information, read [Previewing a JSON Payload](https://support.iterable.com/hc/articles/115002807783#previewing-a-json-payload).
+users, this preview updates. For more information, read [Previewing a JSON Payload](https://support.iterable.com/hc/articles/115002807783#previewing-a-json-payload-push-in-app).
 
 ## Designing the content of an in-app message template
 

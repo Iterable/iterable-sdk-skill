@@ -8,7 +8,7 @@ platform: ios
 
 source:
   repo: Iterable/iterable-docs
-  ref: c3b011d3e6698cc6b92e7eea77d67f9d5fa2b106
+  ref: d5c21d54e8ce11c4c27d2527d17d6abb07c52835
   ref_label: "master @ 2026-12-02"
 
 sdk:

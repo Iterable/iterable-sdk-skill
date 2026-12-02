@@ -8,9 +8,9 @@ title: Creating Push Notification Templates
 source_url: https://support.iterable.com/hc/articles/360044425971
 source_repo: Iterable/iterable-docs
 source_path: docs/sending-messages-by-channel/push-notification/creating-push-notification-templates/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: cc8271a960e8bdf541b1e1afee9a043969b03a7f
-fetched_at: 2026-10-22T13:16:35.240Z
+source_ref: d5c21d54e8ce11c4c27d2527d17d6abb07c52835
+source_sha: c12029db8765c57b600ac00543d37be964542a43
+fetched_at: 2026-12-02T18:48:00.910Z
 summary: "[Push
   Notification](https://support.iterable.com/hc/articles/360035079872) templates
   are reusable message blueprints that you can send in campaigns and journeys to
@@ -356,7 +356,7 @@ functionality.
 You can customize raw JSON with Handlebars expressions, which output different
 content for different users. To verify that your raw JSON works as expected, click 
 **Preview** and scroll to the bottom of the page. As you load data for different
-users, this preview updates. For more information, read [Previewing a JSON Payload](https://support.iterable.com/hc/articles/115002807783#previewing-a-json-payload).
+users, this preview updates. For more information, read [Previewing a JSON Payload](https://support.iterable.com/hc/articles/115002807783#previewing-a-json-payload-push-in-app).
 
 ### Locales
 
