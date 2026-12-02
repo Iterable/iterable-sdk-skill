@@ -8,9 +8,9 @@ title: Embedded Messages with Iterable's Android SDK
 source_url: https://support.iterable.com/hc/articles/23061877893652
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/embedded-messaging/embedded-messages-with-iterables-android-sdk/index.md
-source_ref: 59c40504c91bc0b13751c5ef5f348810eb0fd4f2
-source_sha: 576150056520b366d5190411e9f28198e70bbeaf
-fetched_at: 2026-08-03T20:41:31.068Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 3ac21c37579b8809cda9e8a9793ea4727ba97f48
+fetched_at: 2026-12-02T17:03:21.298Z
 summary: This article describes the steps you'll need to follow to use
   Iterable's Android SDK to display embedded messages in your mobile app.
 ---
@@ -731,6 +731,17 @@ In your click handlers:
   To track clicks, Iterable's Android SDK calls:
 
   [`POST /api/embedded-messaging/events/click`](https://support.iterable.com/hc/articles/204780579#post-api-embedded-messaging-events-click)
+
+## Troubleshooting
+
+### Embedded views are empty
+
+- Check that you set `setEnableEmbeddedMessaging(true)` on `IterableConfig`.
+- Check that the placement IDs in your code are the ones Iterable assigned
+  when your team created the placements. To find them, go to
+  **Settings > Embedded Message Placements**. A placement ID that doesn't exist
+  in your project returns no messages and no error.
+- Check that the signed-in user is on the campaign's eligibility list.
 
 ## Want to learn more?
 

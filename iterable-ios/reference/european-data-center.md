@@ -8,9 +8,9 @@ title: Iterable's European Data Center (EDC)
 source_url: https://support.iterable.com/hc/articles/17572750887444
 source_repo: Iterable/iterable-docs
 source_path: docs/welcome-to-iterable/about-iterable/iterables-european-data-center-edc/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: f144b8c50c37374866060543ae8bcea9cfbf7099
-fetched_at: 2026-10-22T10:00:11.764Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: c41b1dabd603ae714b35ea5c68b55164a20bb053
+fetched_at: 2026-12-02T17:03:38.540Z
 summary: New Iterable customers can choose to host their Iterable projects and
   data (personal and non-personal) on Iterable's European data center (EDC),
   which is in Ireland.
@@ -165,6 +165,11 @@ Iterable's mobile and web SDKs support Iterable's EDC:
 
 - Android SDK, [version 3.4.15+](https://github.com/Iterable/iterable-android-sdk/releases/tag/3.4.15)
   To learn more, see [Iterable's Android SDK](https://support.iterable.com/hc/articles/360035019712).
+  By default, the SDK sends data to Iterable's US data center. For EDC-based
+  projects (the ones you sign in to at <https://app.eu.iterable.com>), call
+  `setDataRegion(IterableDataRegion.EU)` on `IterableConfig.Builder`.
+  Otherwise, the data your app sends doesn't appear in your project, and the
+  SDK reports the failure only in verbose logs and failure callbacks.
 
 - React Native SDK, [version 1.3.16+](https://github.com/Iterable/react-native-sdk/releases/tag/1.3.16)
   To learn more, see [Installing Iterable's React Native SDK](https://support.iterable.com/hc/articles/360045714132).

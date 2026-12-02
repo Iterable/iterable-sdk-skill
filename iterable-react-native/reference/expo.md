@@ -8,9 +8,9 @@ title: Expo Plugin for Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/37200225506196
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/expo/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: 258b9e115662257942fb8f6bb7ab57d8cc4d68eb
-fetched_at: 2026-10-19T10:21:46.411Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: c0d6a164c6346002c42aab43460950763d4ee461
+fetched_at: 2026-12-02T17:03:43.871Z
 summary: "Iterable's React Native SDK offers an Expo plugin that extends
   configuration management, making it easier to manage dependencies and
   configurations. Use the Expo plugin to minimize the potential for
@@ -50,9 +50,15 @@ The Expo plugin has the following additional benefits:
   
   - For **Android**, the plugin configures App Links and sets up intent filters.
 
-Read this article to learn about the requirements that must be satisfied before 
-using this plugin and how to automate [Installing Iterable's React Native SDK](https://support.iterable.com/hc/articles/360045714132)
-by utilizing [Iterable's Expo plugin](https://github.com/Iterable/iterable-expo-plugin).
+> [!TIP]
+> Iterable SDK skills can integrate Iterable's React Native SDK in Expo projects
+> from Claude Code, Cursor, or Codex. To verify an Expo app on iOS with the
+> skills, use a native build of the app, not Expo Go, built in the Release
+> configuration. Run `npx expo prebuild`, then build the Release configuration.
+> The build includes the SDK's native module, embeds the JavaScript bundle, and
+> runs without Metro. During day-to-day development, you can use a development
+> build (`expo-dev-client`), but the skills don't require one. Read
+> [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## Requirements
 

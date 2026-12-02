@@ -8,9 +8,9 @@ title: Tracking Events and Purchases with Iterable's Mobile SDKs
 source_url: https://support.iterable.com/hc/articles/360035395671
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/event-tracking/tracking-events-with-iterables-mobile-sdks/index.md
-source_ref: 16ae7f4a908f84d6eb15fe6f5390f07cc5afe20d
-source_sha: 0dbb170bfbd574bf405b33990d2c288ad8dcd153
-fetched_at: 2026-05-25T15:11:48.241Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: f8e14a9c8d129f7e88708af070d52caa00b38df5
+fetched_at: 2026-12-02T17:03:23.022Z
 summary: Iterable's mobile SDKs can track _events_, which correspond to actions
   taken by your app's users. Events can be related to messages you've sent (for
   example, a user opening an in-app message) or to a particular feature or piece
@@ -167,7 +167,7 @@ try {
     store_address.put("City", "Iter-a-ville");
     store_address.put("State", "CA");
     store_address.put("Zip", "90210");
-    datafields.put("dataFields", store_address);
+    dataFields.put("Store_Address", store_address);
 } catch (JSONException e) {
     e.printStackTrace();
 }
@@ -182,7 +182,8 @@ CommerceItem item = new CommerceItem(
     "A small, red racecar",
     "https://www.example.com/toys/racecar",
     "https://www.example.com/toys/racecar/images/car.png",
-    new String[] {"Toy", "Inexpensive" }
+    new String[] {"Toy", "Inexpensive" },
+    null // dataFields
 );
 
 List<CommerceItem> items = new ArrayList<CommerceItem>();
@@ -191,6 +192,12 @@ items.add(item);
 // Make the call to Iterable's API
 IterableApi.getInstance().trackPurchase(new Double(4.99), items, dataFields);
 ```
+
+On Android, `CommerceItem` fields such as `categories` are final, so you can't
+assign them after you create the item (for example, in a Kotlin `apply { }`
+block). Instead, pass them to the constructor that also takes `sku`,
+`description`, `url`, `imageUrl`, `categories`, and `dataFields`, as in the
+previous example.
 
 ## Offline events processing
 

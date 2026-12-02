@@ -8,9 +8,9 @@ title: JWT Authentication with Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/43901001355412
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/authentication/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: 6b2543add6f9cabb69d410636adf764ec46a78bb
-fetched_at: 2026-10-19T10:21:42.037Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: d4bb1ac2dd25f4a4699653dac33e8145626347a7
+fetched_at: 2026-12-02T17:03:39.507Z
 summary: JSON Web Token (JWT) authentication adds an extra layer of security to
   your mobile app by requiring a cryptographically signed token for each API
   request. This helps prevent unauthorized access to your Iterable project and
@@ -27,8 +27,16 @@ Iterable's React Native SDK supports authentication with JWT-enabled
 API keys. This article explains how to implement JWT authentication in your React
 Native mobile apps to enhance security and protect your user data.
 
+If you use Iterable SDK skills to set up and verify Android push delivery, use a
+mobile API key that was created without **Require JWT authentication** selected.
+The setup flow rejects JWT-enabled keys. Use a dedicated test key, because you
+can't change the JWT setting after a key is created. Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452)
+for more information.
+
+On iOS, you can verify delivery with a JWT-enabled key, but verification doesn't
+test the app's JWT backend, so test it separately.
+
 > [!WARNING]
->
 > Before implementing JWT authentication, remember these **critical security practices**:
 >
 > - **Never** include your Iterable JWT secret in your mobile app code.

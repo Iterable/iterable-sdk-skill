@@ -8,9 +8,9 @@ title: Push Notification Testing and Troubleshooting
 source_url: https://support.iterable.com/hc/articles/360035112332
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/push-notifications/push-notification-testing-and-troubleshooting/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: 8f0bea8b5eff6fc71c0749911c0cf8d1057afdb6
-fetched_at: 2026-10-06T10:28:59.855Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 84c8afcdf8eda4b57084742f584df4a28a6035a6
+fetched_at: 2026-12-02T17:03:31.228Z
 summary: Apple and FCM require quite a few steps to set up push notifications.
   Below are some best practices on testing and troubleshooting Iterable push
   notifications.
@@ -20,6 +20,9 @@ summary: Apple and FCM require quite a few steps to set up push notifications.
 Apple and FCM require quite a few steps to set up push notifications. Below
 are some best practices on testing and troubleshooting Iterable push 
 notifications.
+
+Iterable SDK skills can verify that a push notification arrived.
+Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## Testing iOS push notifications
 
@@ -122,8 +125,13 @@ If you do not receive a test push, then our certificates may need to be
 re-exported Please follow the steps from the beginning.
 
 > [!NOTE]
-> To test iOS push notifications, you must use a real device. You cannot use
-> the iOS simulator.
+> You can test an APNs sandbox push on a booted iOS 16 or later Simulator. The
+> Mac must run macOS 13 or later with Xcode 14 or later, and it must have Apple
+> silicon or a T2 chip. Use a sandbox push credential in Iterable, enable Push
+> Notifications on the App ID, and have the user allow notifications.
+>
+> Then, use a physical iPhone to test a production, TestFlight, or App Store build,
+> and to test silent pushes. iOS doesn't deliver silent pushes to the Simulator.
 
 Before sending a test push notification, verify that a device is registered on
 the recipient's user profile in Iterable. When you send a test push notification
@@ -252,3 +260,34 @@ Iterable SDK renders the notification. Thus, make sure you do NOT have 'OS
 Notifications' enabled when using Iterable SDK integration. Also make sure
 your app has user's permission to send push.
 
+### Tokens register, but notifications never appear on Android 13+
+
+Check that the app requested `POST_NOTIFICATIONS` and that the user granted it.
+A missing permission also hides your app's other notifications. For more
+information, read
+[Android 13: Push notification permissions](https://support.iterable.com/hc/articles/115000331943#android-13-push-notification-permissions).
+
+### The user's profile has no push token for your app
+
+The SDK registers the token with the push integration whose name matches your
+app's package name, unless you set `setPushIntegrationName`. Check that the
+name matches the integration in **Settings > Apps and Websites** exactly. Build
+types that use `applicationIdSuffix` (for example, `.debug`) have a different
+package name, so they need their own push integration (and a matching entry in
+`google-services.json`) or an explicit integration name. For more information,
+read
+[Iterable's Android SDK — Step 5.5: Specify a push integration name, if necessary](https://support.iterable.com/hc/articles/360035019712#step-5-5-specify-a-push-integration-name-if-necessary).
+
+### Your app's own notifications stop, or Iterable's never arrive
+
+If your app has its own `FirebaseMessagingService`, or uses another push
+provider, keep that service and forward calls to Iterable's, as described in
+[Iterable's Android SDK — Step 7.2: Handle Firebase push messages and tokens](https://support.iterable.com/hc/articles/360035019712#step-7-2-handle-firebase-push-messages-and-tokens).
+To check, open your app's `AndroidManifest.xml` in Android Studio, click the
+**Merged Manifest** tab, and confirm that both services are listed.
+
+### The SDK re-registers the same token
+
+With automatic push registration (the default), `setEmail` and `setUserId`
+register the device. Call `registerForPush` yourself only if you disable
+automatic registration with `setAutoPushRegistration(false)`.

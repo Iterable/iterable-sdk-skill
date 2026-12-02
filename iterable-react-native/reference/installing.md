@@ -8,9 +8,9 @@ title: Installing Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/360045714132
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/installing/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: fb26e3ebe60ade1a2a0c93471b1393dfad93319b
-fetched_at: 2026-10-22T13:16:40.729Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: b793da58d9fad1861f5dc0d183e46b581ccd65e2
+fetched_at: 2026-12-02T17:03:39.174Z
 summary: This article describes how to install Iterable's React Native SDK in
   your React Native apps, and how to configure your iOS and Android apps to
   support Iterable features like push notifications and in-app messages.
@@ -20,6 +20,11 @@ summary: This article describes how to install Iterable's React Native SDK in
 This article describes how to install Iterable's React Native SDK in your React
 Native apps, and how to configure your iOS and Android apps to support Iterable
 features like push notifications and in-app messages.
+
+> [!TIP]
+> Iterable SDK skills can install and configure the SDK. They run in Claude Code,
+> Cursor, or Codex.
+> Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## Requirements
 

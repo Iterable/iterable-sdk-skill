@@ -8,9 +8,9 @@ title: Testing and Troubleshooting User Profiles
 source_url: https://support.iterable.com/hc/articles/360035079512
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/managing-user-profiles/testing-and-troubleshooting-user-profiles/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: 0a355a206dbbda47fa468a293aa64ee0ae837111
-fetched_at: 2026-10-06T10:28:56.748Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 1f6ea9c31cff5a6567cfefcdac09a7d5226e80cb
+fetched_at: 2026-12-02T17:03:29.590Z
 summary: To verify that a user profile has been generated and contains the right
   data, go to **Audience > Contact Lookup** and search by the user's email
   address or user ID. This will return a matching user profile if the user
@@ -87,3 +87,17 @@ address.
 
 Make sure you're not calling the `registerDeviceToken` method with a user's old 
 email address.
+
+### The same person appears as two users
+
+Identify each person the same way every time: either always by `email` or
+always by `userId`. Identifying the same person by email in one session and by
+user ID in another can create two profiles. For more information, read
+[Project Types and Unique Identifiers](https://support.iterable.com/hc/articles/9216719179796).
+
+### After sign-out, the previous user still gets push notifications
+
+When a user signs out, clear their identity in the SDK (set the email or user ID
+to `nil` on iOS or `null` on Android) before you clear your app's own session.
+If your API key is JWT-enabled, the SDK may need a JWT for the previous user to
+disable the device's push token.

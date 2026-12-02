@@ -8,9 +8,9 @@ title: Android App Links
 source_url: https://support.iterable.com/hc/articles/360035127392
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/deep-links/android-app-links/index.md
-source_ref: 16ae7f4a908f84d6eb15fe6f5390f07cc5afe20d
-source_sha: 3c933bbc8661bddfeaa8914f3dbb8233d98469c6
-fetched_at: 2026-05-25T15:11:45.366Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: dfc570e35a2c9c3a873ac1d1bcb3383f2f402c6e
+fetched_at: 2026-12-02T17:03:21.634Z
 summary: Messages sent with Iterable can include Android App Links, which
   redirect users to your installed mobile app—no browser required. Iterable
   tracks clicks on these links as expected.
@@ -72,8 +72,8 @@ Links in your app:
 ```java
 // MainActivity.java
 @Override
-public void onCreate() {
-    super.onCreate();
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
     ...
     handleIntent(getIntent());
 }
@@ -96,12 +96,12 @@ private void handleIntent(Intent intent) {
 }
 ```
 
-Alternatively, call `getAndTrackDeeplink` along with a callback to handle the
+Alternatively, call `getAndTrackDeepLink` along with a callback to handle the
 original deep link URL. You can use this method for any incoming URLs, as it
 will execute the callback without changing the URL for non-Iterable URLs.
 
 ```java
-IterableApi.getAndTrackDeeplink(uri, new IterableHelper.IterableActionHandler() {
+IterableApi.getInstance().getAndTrackDeepLink(uri, new IterableHelper.IterableActionHandler() {
     @Override
     public void execute(String result) {
         Log.d("HandleDeeplink", "Redirected to: "+ result);
@@ -113,10 +113,10 @@ IterableApi.getAndTrackDeeplink(uri, new IterableHelper.IterableActionHandler() 
 **💡 TIP**
 
 To check if a URL is an Iterable deep link before handling it, use the 
-`isIterableDeepLink` method:
+static `isIterableDeeplink` method:
 
 ```java
-if (IterableApi.getInstance().isIterableDeepLink(urlString)) {
+if (IterableApi.isIterableDeeplink(urlString)) {
     // URL is an Iterable deep link, handle it with the SDK
     IterableApi.getInstance().handleAppLink(urlString);
 } else {
@@ -126,6 +126,36 @@ if (IterableApi.getInstance().isIterableDeepLink(urlString)) {
 
 This method returns `true` if the URL matches the Iterable deep link pattern
 (URLs containing `/a/` in the path).
+
+## Troubleshooting
+
+### A link opens the app but doesn't navigate
+
+The SDK routes each action by its type and URL scheme:
+
+- `openUrl` actions and URLs whose scheme is `https` or listed in
+  `setAllowedProtocols` go to the `urlHandler` on `IterableConfig`.
+- `action://` and `itbl://` URLs, and push actions with a custom action type,
+  go to the `customActionHandler`. If you haven't set one, the SDK ignores the
+  action and doesn't report an error.
+
+Set both handlers unless you're sure your messages only use `openUrl` actions.
+Also check that the link's URL scheme is allowed. For more information, read
+[Iterable's Android SDK — Step 5.3: Set allowed URL protocols](https://support.iterable.com/hc/articles/360035019712#step-5-3-set-allowed-url-protocols).
+
+### Tapping a link reopens the app repeatedly
+
+When `urlHandler` isn't set, or returns `false`, the SDK opens the URL with an
+`ACTION_VIEW` intent, which prefers your app if your app can handle the URL. If
+the activity that receives the intent passes the URL back to the SDK (for
+example, to `handleAppLink`), the app opens the same link again, in a loop.
+This can also happen when the device is offline, because the SDK can't resolve
+the tracking link and passes it on unchanged.
+
+To avoid this, return `true` from `urlHandler` for every scheme and host your
+app handles, including your tracking domain, and send unknown paths to a
+fallback screen. Pass a URL to `handleAppLink` only when it uses `https`, is
+on your tracking domain, and `IterableApi.isIterableDeeplink` returns `true`.
 
 ## FAQ
 

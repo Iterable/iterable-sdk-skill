@@ -8,9 +8,9 @@ title: Iterable's iOS SDK
 source_url: https://support.iterable.com/hc/articles/360035018152
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-ios-and-android-sdks/ios-sdk/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: 72f4ba330ca899ba42a7c4c9c18fa79c4e728bd1
-fetched_at: 2026-10-02T13:52:10.127Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 673ff036aebd2b849eb48b543b86100e87dc7687
+fetched_at: 2026-12-02T17:03:28.277Z
 summary: Iterable's [iOS SDK](https://github.com/Iterable/iterable-swift-sdk)
   supports features such as push notifications, in-app messages, deep links, and
   Mobile Inbox. This article describes how to install and configure the SDK to
@@ -37,6 +37,11 @@ Iterable's iOS SDK supports iOS 10 and higher.
 
 Iterable's iOS SDK encrypts some data at rest. For more information, read 
 [Upgrading to 6.4.8](#upgrading-to-6-4-8).
+
+> [!TIP]
+> Iterable SDK skills can install and configure the SDK. They run in Claude Code,
+> Cursor, or Codex.
+> Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## Installation steps
 
@@ -968,10 +973,17 @@ To test that your app can communicate with Iterable:
     IterableAPI.email = @"user@example.com";
     ```
 
-2. Run the app on a physical device (not the simulator).
-
-   Registering for a push notification token from Apple can only be done on a
-   physical device.
+2. Run the app on a physical iPhone, or on an eligible Simulator when you are
+   testing an APNs sandbox push.
+   
+   A booted iOS 16 or later Simulator can register a sandbox device token on
+   macOS 13 or later with Xcode 14 or later, on a Mac with Apple silicon or a
+   T2 chip. The Simulator needs a sandbox push credential in Iterable, Push
+   Notifications enabled on the App ID, and the user has to allow
+   notifications. It can register that token without a provisioning profile.
+   Production, TestFlight, and App Store builds register a token on a physical
+   iPhone. Test silent pushes on a physical iPhone. iOS doesn't deliver them
+   to the Simulator.
 
 3. Check to make sure the new user is visible in Iterable:
 

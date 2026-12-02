@@ -8,9 +8,9 @@ title: Advanced iOS Push Notifications
 source_url: https://support.iterable.com/hc/articles/360035451931
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/push-notifications/advanced-ios-push-notifications/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: 73566db5ce16d5a19ca8fda40e067f3ad64aac0d
-fetched_at: 2026-10-06T10:29:01.000Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 9d7228eafa42747b321411f25498bf44a5685d50
+fetched_at: 2026-12-02T17:03:31.521Z
 summary: Iterable can customize your push notifications with action buttons,
   animated GIFs, images, sounds, and deep linking.
 ---

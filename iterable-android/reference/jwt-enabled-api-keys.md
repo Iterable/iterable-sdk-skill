@@ -8,9 +8,9 @@ title: JWT-Enabled API Keys
 source_url: https://support.iterable.com/hc/articles/360050801231
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/api/jwt-enabled-api-keys/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: 27e742891fb5f2f842cb0ecfbe403aa9ee5bbbab
-fetched_at: 2026-09-17T15:31:48.229Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 7699002ff0b2da0c97ef19cff9381a7f702ad83c
+fetched_at: 2026-12-02T17:03:26.318Z
 summary: Iterable's API supports authentication with JSON Web Token
   (JWT)-enabled API keys.
 ---
@@ -39,6 +39,13 @@ when you identify a user by calling `setEmail` or `setUserId`, or prior to the
 current token's expiration). The callback should fetch a user-specific JWT from
 your server (or locate one it has already retrieved) and return it as a string.
 The SDK then uses the JWT to authenticate subsequent API requests.
+
+When you use Iterable SDK skills to set up and verify Android push delivery,
+use a mobile API key that was created without **Require JWT authentication**
+selected. The Android setup flow rejects JWT-enabled keys. On iOS, you can
+verify delivery with a JWT-enabled key. Read
+[Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452)
+for more information.
 
 ## Creating JWT-enabled API keys in Iterable
 
@@ -285,6 +292,10 @@ instructions:
 > The following code is for demonstration purposes only. It may contain bugs, and
 > it should be adapted to your particular scenario and thoroughly tested before
 > being used in production.
+>
+> This is server-side code. Don't use it in a mobile app: an app that contains
+> the JWT secret lets anyone who downloads it create JWTs for any user in your
+> project.
 
 ```python
 import base64
@@ -332,6 +343,10 @@ print(jwt_returned)
 > The following code is for demonstration purposes only. It may contain bugs, and
 > it should be adapted to your particular scenario and thoroughly tested before
 > being used in production.
+>
+> This is server-side code. Don't use it in a mobile app: an app that contains
+> the JWT secret lets anyone who downloads it create JWTs for any user in your
+> project.
 
 `IterableJWTGenerator.java` (generates a JWT):
 
@@ -506,3 +521,30 @@ public class Main {
   }
 }
 ```
+
+## Troubleshooting
+
+### API calls from your app don't reach Iterable
+
+If your mobile API key is JWT-enabled, every SDK request needs a JWT. Provide
+an auth token requested callback on `IterableConfig`, as described in
+[Using Iterable's mobile SDKs with JWT-enabled API keys](#using-iterable-s-mobile-sdks-with-jwt-enabled-api-keys).
+JWT authentication is selected by default when you create a client-side key,
+and you can't change it after you create the key, so check the key's settings
+in **Integrations > API Keys**.
+
+### JWT authentication works after sign-in, but fails after the app restarts
+
+The SDK calls the auth token requested callback at times you don't control: when
+you identify a user, before a token expires, and after a 401 response with an
+`InvalidJwtPayload` error code. Read the current user from your app's storage
+each time the callback runs, rather than using a value captured when the app
+started.
+
+### Your server doesn't have an endpoint for JWTs yet
+
+Don't generate JWTs in the app as a workaround. The JWT secret must stay on
+your server. Until your endpoint exists, calls that need a JWT fail. Your
+endpoint should return an HS256 JWT whose payload contains either `email` or
+`userId` (not both), plus `iat` and an `exp` no more than one year later. For
+more information, read [Generating JWTs](#generating-jwts).

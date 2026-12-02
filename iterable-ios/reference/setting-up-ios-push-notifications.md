@@ -8,16 +8,21 @@ title: Setting up iOS Push Notifications
 source_url: https://support.iterable.com/hc/articles/115000315806
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/push-notifications/setting-up-ios-push-notifications/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: 0b1ae308d8199639122d2e6ff8e53fc87db4fba6
-fetched_at: 2026-10-02T13:52:10.408Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 5ef8228921bc438654db895e7b1a09558656215f
+fetched_at: 2026-12-02T17:03:30.576Z
 summary: This article describes how to get set up to send push notifications
   from Iterable to your iOS apps.
 ---
 # Setting up iOS Push Notifications
 
 This article describes how to get set up to send push notifications from Iterable
-to your iOS apps. 
+to your iOS apps.
+
+> [!TIP]
+> Iterable SDK skills can walk through this push setup and verify that a
+> notification arrived. They run in Claude Code, Cursor, and Codex.
+> Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## Instructions
 

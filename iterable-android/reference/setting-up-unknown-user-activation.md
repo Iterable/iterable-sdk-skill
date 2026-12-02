@@ -8,9 +8,9 @@ title: Setting up Unknown User Activation
 source_url: https://support.iterable.com/hc/articles/40078870805396
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/unknown-user-activation-dev/setting-up-unknown-user-activation/index.md
-source_ref: 16ae7f4a908f84d6eb15fe6f5390f07cc5afe20d
-source_sha: 45d0ae07bce89a4a4156c3b5e46f6bd4136d41b2
-fetched_at: 2026-05-25T15:11:49.365Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: 6fa544c51f79283ebe27b2913032e23fe7baf4db
+fetched_at: 2026-12-02T17:03:23.711Z
 summary: Unknown User Activation makes it possible to learn about, message, and
   develop relationships with unidentified users of your mobile app and website.
   Before you begin setting it up, learn more about how it works in [Unknown User
@@ -20,7 +20,12 @@ summary: Unknown User Activation makes it possible to learn about, message, and
 
 Unknown User Activation makes it possible to learn about, message, and develop
 relationships with unidentified users of your mobile app and website. Before you
-begin setting it up, learn more about how it works in [Unknown User Activation Overview](https://support.iterable.com/hc/articles/38755339847188). 
+begin setting it up, learn more about how it works in
+[Unknown User Activation Overview](https://support.iterable.com/hc/articles/38755339847188).
+
+Iterable SDK skills can set up Unknown User Activation for native iOS and
+native Android apps. They don't set it up for React Native or the web SDK.
+Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## API keys and JWT considerations
 

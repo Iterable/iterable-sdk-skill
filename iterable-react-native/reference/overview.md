@@ -8,9 +8,9 @@ title: Overview of Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/360045714072
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/overview/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: e8d2268f9774c59a5afee18ad77a5b20aba0a284
-fetched_at: 2026-10-19T10:21:40.833Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: c1908a6c693ba2c4438a2ffcf0a05e275276df5b
+fetched_at: 2026-12-02T17:03:38.818Z
 summary: Iterable's [React Native
   SDK](https://github.com/iterable/react-native-sdk) helps you integrate
   Iterable into iOS and Android applications built with [React
@@ -37,6 +37,13 @@ the following GitHub repositories:
 - Iterable's [Android SDK](https://github.com/Iterable/iterable-android-sdk)
 
 To learn how to use Iterable's React Native SDK, read these articles:
+
+## [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452)
+
+This article describes how to use Iterable's AI-assisted SDKs (Iterable SDK
+skills) to integrate Iterable's React Native SDK from Claude Code, Cursor, or
+Codex. The skills follow the setup in the articles below, and then check that the
+integration works.
 
 ## [Installing Iterable's React Native SDK](https://support.iterable.com/hc/articles/360045714132)
 

@@ -8,9 +8,9 @@ title: Deep Links in Push Notifications
 source_url: https://support.iterable.com/hc/articles/360035453971
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/push-notifications/deep-links-in-push-notifications/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: 5a65e78c406eba12b25566f9319d16e43e7b4966
-fetched_at: 2026-10-02T13:52:10.548Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: bc6bc4c65c0afc258857d5edb9cd8b1f1ebecf3e
+fetched_at: 2026-12-02T17:03:32.450Z
 summary: A deep link is a URI that links to a specific location within your
   mobile app. The following sections describe how to work with deep links using
   [Iterable's Mobile
@@ -92,8 +92,12 @@ _Objective-C_
 Push notifications and action buttons may have `openUrl` actions attached to
 them. When a URL is specified, the SDK first calls the `urlHandler` specified
 in your `IterableConfig` object. You can use this class to handle `openUrl`
-actions the same way as you handle normal deep links. If the handler is not
-set or returns NO, the SDK will open a browser with that URL.
+actions the same way as you handle normal deep links. If the handler isn't set,
+or returns `false`, the SDK opens the URL with an `ACTION_VIEW` intent, which
+prefers your app if your app can handle the URL. As a result, a URL that your
+app handles opens in your app again, rather than in a browser. To keep your app
+from reopening the same link in a loop, return `true` from `urlHandler` for
+every URL your app handles.
 
 ```java
 // MyApplication.java

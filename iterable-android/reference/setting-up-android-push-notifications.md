@@ -8,16 +8,24 @@ title: Setting up Android Push Notifications
 source_url: https://support.iterable.com/hc/articles/115000331943
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/push-notifications/setting-up-android-push-notifications/index.md
-source_ref: 381bc113a2a8e38fd5ff8a388978166ea7042809
-source_sha: b0e81ecb4a34edbfa38787db10d6251f92b22375
-fetched_at: 2026-11-12T22:06:06.816Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: cf5563d9ef6f0d3fe7e66964275de2f40c63c327
+fetched_at: 2026-12-02T17:03:20.611Z
 summary: This guide describes the technical setup necessary to use Iterable to
   send push notifications to Android devices.
 ---
 # Setting up Android Push Notifications
 
 This guide describes the technical setup necessary to use Iterable to send push 
-notifications to Android devices.
+notifications to Android devices. 
+
+If you need help troubleshooting Iterable push notifications, read 
+[Push Notification Testing and Troubleshooting](https://support.iterable.com/hc/articles/360035112332).
+
+> [!TIP]
+> Iterable SDK skills can walk through this push setup and verify that a
+> notification arrived. They run in Claude Code, Cursor, and Codex.
+> Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 > [!TIP]
 > For details about push notifications on Android, read Google's [Notifications Overview](https://developer.android.com/guide/topics/ui/notifiers/notifications)
@@ -97,33 +105,21 @@ To create and configure a service account:
    Open the Firebase project that contains the app to which you'll send push
    notifications.
 
-   ![Choosing an app in Firebase](https://support.iterable.com/hc/article_attachments/26154748820628/firebase-mobile-app-tile.png "Choosing an app in Firebase")
-
 2. Click the gear button (in the upper-left). From the menu, choose 
    **Project settings**.
 
-   ![Opening project settings in Firebase](https://support.iterable.com/hc/article_attachments/26154726130452/firebase-project-settings.png "Opening project settings in Firebase")
-
 3. Navigate to the **Service accounts** tab and click **Manage service account permissions**.
-
-   ![Managing service accounts in Firebase](https://support.iterable.com/hc/article_attachments/26154757616916/firebase-service-accounts.png "Managing service accounts in Firebase")
 
 5. To create a new service account, click **Create Service Account**.
 
-   ![Creating a service account in Firebase](https://support.iterable.com/hc/article_attachments/26154741147156/firebase-create-service-account.png "Creating a service account in Firebase")
-
 6. Under **Service account details**, enter a name, account ID, and description. 
    Then, click **Create and Continue**.
-
-   ![Specifying details for a new Firebase service account](https://support.iterable.com/hc/article_attachments/26154741205524/firebase-service-account-details.png "Specifying details for a new service account in Firebase")
 
 7. Under **Grant this service account access to project**, select role 
    [**Firebase Cloud Messaging API Admin**](https://cloud.google.com/iam/docs/understanding-roles#firebasecloudmessaging.admin).
    Or, choose a custom role that has the [`cloudmessaging.messages.create`](https://firebase.google.com/docs/projects/iam/permissions#messaging)
    permission. Then, click **Continue**.
    
-   ![Giving a Firebase service account access to a project](https://support.iterable.com/hc/article_attachments/26154757815828/firebase-service-account-grant.png "Giving a Firebase service account access to a project")
-
    :::tip TIP
    To learn about creating and managing custom Identity and Access Management (IAM)
    roles in Google Cloud, read Google's [Create and manage custom roles](https://cloud.google.com/iam/docs/creating-custom-roles)
@@ -132,8 +128,6 @@ To create and configure a service account:
 
 8. Under **Grant users access to this service account**, leave both fields blank.
    
-   ![Granting user access to a Firebase service account](https://support.iterable.com/hc/article_attachments/26154737500308/firebase-service-account-user-access.png "Granting user access to a Firebase service account")
-
 9. Click **Done**. You'll be taken back to the **Service Accounts** page.
 
 #### Step 3.2: Create and download an FCM private key (JSON)
@@ -144,12 +138,8 @@ authenticate with FCM when sending push notifications.
 1. On the **Service Accounts** page, in the row for your new service account, 
    click the three dots in the **Actions** column. Choose **Manage keys**.
 
-   ![Managing keys for a Firebase service account](https://support.iterable.com/hc/article_attachments/26154741351444/firebase-service-account-manage-keys.png "Managing keys for a Firebase service account")
-
 2. Click **Create new key**, and then choose **JSON**.
    
-   ![Creating a JSON private key for a Firebase service account](https://support.iterable.com/hc/article_attachments/26154749445396/firebase-service-account-json.png "Creating a JSON private key for a Firebase service account")
-
 3. Click **Create**. This downloads the JSON private key to your machine.
 
 #### Step 3.3: Ensure the Firebase Cloud Messaging API is enabled
@@ -185,8 +175,6 @@ Back in Iterable, configure your mobile app's push integration:
 
 2. In the **Push** sections, under **Integrations**, in the **Firebase** row, 
    click **Configure**. A **Configure Firebase integration** window will appear.
-
-   ![Configuring a Firebase push integration](https://support.iterable.com/hc/article_attachments/26154758067092/configure-firebase-integration.png "Configuring a Firebase push integration")
 
 3. For **Firebase Cloud Messaging (FCM) type**, choose between:
 
@@ -261,22 +249,32 @@ you don't have to do any extra setup to handle incoming push messages.
 If your application implements its own `FirebaseMessagingService`, make sure you
 forward `onMessageReceived` and `onNewToken` calls to
 `IterableFirebaseMessagingService.handleMessageReceived` and
-`IterableFirebaseMessagingService.handleTokenRefresh`, respectively:
+`IterableFirebaseMessagingService.handleTokenRefresh`, respectively. Firebase
+delivers messages only to your service, because the SDK's service has a lower
+priority, so Iterable's service receives nothing unless you forward these
+calls. Keep your own service rather than removing or replacing it:
 
 ```java
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
-        IterableFirebaseMessagingService.handleMessageReceived(this, remoteMessage);
+        if (IterableFirebaseMessagingService.handleMessageReceived(this, remoteMessage)) {
+            return;
+        }
+        // Handle your app's own messages here.
     }
 
     @Override
     public void onNewToken(String s) {
         IterableFirebaseMessagingService.handleTokenRefresh();
+        // Register the token with your other providers here.
     }
 }
 ```
+
+`handleMessageReceived` returns `false` for messages that didn't come from
+Iterable.
 
 To handle silent push notifications, use a custom `FirebaseMessagingService`.
 
@@ -289,12 +287,17 @@ Note that `FirebaseInstanceIdService` is deprecated and replaced with
 #### Disabling push notifications to a device
 
 When a user logs out, you typically want to disable push notifications to
-that user/device. This can be accomplished by calling `disablePush`. Please
-note that it will only attempt to disable the device if you have previously
-called `registerForPush`.
+that user/device. With automatic push registration (the default), the SDK does
+this for you. When you call `setEmail(null)` or `setUserId(null)`, or identify a
+different user, the SDK disables the device's push token for the previous user.
+When the user logs back in, `setEmail` or `setUserId` registers the device
+again.
 
-In order to re-enable push notifications to that device, simply call
-`registerForPush` as usual when the user logs back in.
+If you've disabled automatic registration with
+`setAutoPushRegistration(false)`, call `disablePush` while the user is still
+identified, because it disables the device's push token for the current user.
+To re-enable push notifications to that device, call `registerForPush` when the
+user logs back in.
 
 ### Step 6: Use Iterable to send a test Android push notification
 
@@ -327,6 +330,14 @@ Monitor the recipient's device to verify that the push notification arrives.
 To learn about the `POST_NOTIFICATIONS` permission introduced in Android 13,
 which allows you to prompt users for permission to send push notifications,
 check out [this information about Android 13](https://support.iterable.com/hc/articles/360057572291#android-13).
+
+On Android 13 (API level 33) and later, the system doesn't show notifications
+until the user grants the `POST_NOTIFICATIONS` permission. Neither Android nor
+the SDK reports an error. Declare the permission in your manifest, and request
+it at runtime from an `Activity` (for example, with
+`ActivityResultContracts.RequestPermission`) at a point where the user
+understands why your app needs it. You can't request it from
+`Application.onCreate`.
 
 ## Customizing Android push notifications
 

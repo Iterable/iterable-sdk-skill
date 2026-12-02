@@ -8,15 +8,17 @@ title: Iterable's Android SDK
 source_url: https://support.iterable.com/hc/articles/360035019712
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-ios-and-android-sdks/android-sdk/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: 409e35287b42260bd9463820ffaadba81bb69933
-fetched_at: 2026-10-22T13:16:25.351Z
+source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
+source_sha: f4492949645a7184c40283604c6cf01542eb1201
+fetched_at: 2026-12-02T17:03:19.253Z
 summary: This article describes how to install and configure Iterable's [Android
   SDK](https://github.com/Iterable/iterable-android-sdk).
 ---
 # Iterable's Android SDK
 
 This article describes how to install and configure Iterable's [Android SDK](https://github.com/Iterable/iterable-android-sdk).
+
+If you need help, read [Android SDK initialization troubleshooting](https://support.iterable.com/hc/articles/360035392251#android-sdk-initialization-troubleshooting).
 
 ## Supported Android versions
 
@@ -27,6 +29,11 @@ higher.
 
 Depending on your `minSdkVersion`, Iterable's Android SDK can encrypt some
 data at rest. For more information, read [Upgrading to 3.4.10](#upgrading-to-3-4-10).
+
+> [!TIP]
+> Iterable SDK skills can install and configure the SDK. They run in Claude Code,
+> Cursor, or Codex.
+> Read [Overview of Iterable's SDK Skills](https://support.iterable.com/hc/articles/55389033538452).
 
 ## Installing the SDK
 
@@ -146,6 +153,19 @@ IterableApi.initializeInBackground(this,  "<YOUR_API_KEY>", config) {
 }
 ```
 
+`initializeInBackground` has two overloads, and only the four-argument one
+takes an `IterableConfig`:
+
+```java
+initializeInBackground(Context context, String apiKey, IterableInitializationCallback callback)
+initializeInBackground(Context context, String apiKey, IterableConfig config, IterableInitializationCallback callback)
+```
+
+Unlike `initialize(context, apiKey, config)`, the third argument of the
+three-argument overload is the callback, not the config. To pass a config,
+always use the four-argument overload (in Kotlin, the trailing lambda is the
+fourth argument).
+
 To subscribe to initialization completion from multiple places:
 
 ```kotlin
@@ -165,6 +185,14 @@ Background initialization prevents ANRs by:
 > Always wait for initialization to complete before you access SDK internals.
 > Then, to ensure that the SDK is ready for use, use the callback methods provided 
 > above.
+
+> [!WARNING]
+> - Don't call `setEmail` or `setUserId` from the `initializeInBackground`
+>   callback. Instead, identify the user from your app's sign-in or
+>   session-restore flow, inside `IterableApi.onSDKInitialized { }`.
+> - The SDK reads `IterableConfig` only once, at initialization. Set every option
+>   before you initialize the SDK, because later changes to the builder have no
+>   effect.
 
 #### Step 5.2: If necessary, configure the SDK to use Iterable's EDC
 
@@ -189,15 +217,22 @@ URL protocols.
  To do this, pass the protocols you'd like the SDK to support (as an array of
  strings) to the `setAllowedProtocols` method on `IterableConfig.Builder`.
 
- For example, this code allows the SDK to handle `http://`, `tel://`, and `mycompany://` 
+ For example, this code allows the SDK to handle `http://` and `mycompany://`
  links:
 
 ```java
 IterableConfig config = new IterableConfig.Builder()
   // ... other configuration options ...
-  .setAllowedProtocols(new String[]{"http", "tel", "mycompany"}).build();
+  .setAllowedProtocols(new String[]{"http", "mycompany"}).build();
 IterableApi.initialize(context, "<YOUR_API_KEY>", config);
 ```
+
+Each entry must exactly match the part of the link before `://`, including
+case. The SDK allows `https` links by default, but not `http` links, so list
+`http` to allow them. An entry matches only links that include `//`: `tel`
+matches `tel://` links, but not `tel:` links, which is the usual format for
+phone links. The same applies to `mailto:` and `sms:` links. To open these
+links from a message, use a custom action instead.
 
 > [!WARNING]
 > Iterable's Android SDK handles `https`, `action`, `itbl`, and `iterable` links,
@@ -237,9 +272,14 @@ with a name that matches your app's package name.
 > with your push integration.
 
 However, push integrations created in Iterable before August of 2019 can have 
-custom names. If this is the case for your push integration, tell the SDK the name
-of your push integration by calling `setPushIntegrationName` on 
-`IterableConfig`:
+custom names. Also, a build type or product flavor that uses
+`applicationIdSuffix` (for example, `.debug`) has a different package name,
+such as `com.example.app.debug`. That build needs either its own push
+integration in Iterable or an explicit integration name.
+
+If your push integration's name doesn't match your app's package name, tell the
+SDK the name by calling `setPushIntegrationName` on `IterableConfig`. The name
+must match the integration in Iterable exactly, including case:
 
 ```java 
 IterableConfig config = new IterableConfig.Builder()
@@ -504,6 +544,13 @@ When you know the user's `email` or `userId`, identify them by calling:
 > - If you've prefetched a JWT auth token, you can pass it directly to `setEmail`
 >   and `setUserId` (useful to work around race conditions that can sometimes
 >   occur).
+> - To run code only after the user is identified (for example, `updateUser` or
+>   `track` calls that depend on it), use the overloads that take success and
+>   failure callbacks, such as `setEmail(email, successHandler, failureHandler)`,
+>   instead of waiting a fixed amount of time.
+> - When the user signs out, call `setEmail(null)` or `setUserId(null)` before
+>   you clear your app's own session, so the SDK can still fetch a JWT, if
+>   needed, to disable the device's push token.
 
 ### Step 7: Handle push notifications
 
@@ -537,16 +584,20 @@ However, you can also handle this token registration manually:
 
 > [!NOTE]
 > - Device registration fails when no `email` or `userId` has been set.
-> - If you're calling `setEmail` or `setUserId` after the app has already
->   launched (for example, when a new user logs in), call `registerForPush` 
->   to register the device for the current user.
+> - With automatic push registration (the default), `setEmail` and `setUserId`
+>   already register the device, including when a new user signs in after the
+>   app has launched. Don't also call `registerForPush`. Call it yourself only if
+>   you've disabled automatic registration.
     
 #### Step 7.2: Handle Firebase push messages and tokens
 
 The SDK automatically adds a `FirebaseMessagingService` to the app manifest. To
 handle incoming push notifications, no extra setup is necessary.
 
-However, if your application implements its own `FirebaseMessagingService`:
+However, if your application implements its own `FirebaseMessagingService`,
+Firebase delivers messages only to that service, because the SDK's service has
+a lower priority. Iterable's service receives nothing unless you forward calls
+to it. Keep your own service, and:
 
 - Forward `onMessageReceived` calls to `IterableFirebaseMessagingService.handleMessageReceived`.
 - Forward `onNewToken` calls to `IterableFirebaseMessagingService.handleTokenRefresh`.
@@ -556,15 +607,22 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
-        IterableFirebaseMessagingService.handleMessageReceived(this, remoteMessage);
+        if (IterableFirebaseMessagingService.handleMessageReceived(this, remoteMessage)) {
+            return;
+        }
+        // Handle your app's own messages here.
     }
 
     @Override
     public void onNewToken(String s) {
         IterableFirebaseMessagingService.handleTokenRefresh();
+        // Register the token with your other providers here.
     }
 }
 ```
+
+`handleMessageReceived` returns `false` for messages that didn't come from
+Iterable.
 
 > [!NOTE]
 > - This step is mandatory for working with multiple push providers.
@@ -1192,8 +1250,3 @@ devices on a GCM project with a different sender ID:
 - When migrating from one sender ID to another, when initializing Iterable's SDK,
   specify `legacyGCMSenderId` on`IterableConfig`. This disables old tokens to make 
   sure users won't receive duplicate notifications.
-
-## Troubleshooting
-
-If you're having trouble installing or initializing the SDK, read 
-[Testing and Troubleshooting the Iterable SDK](https://support.iterable.com/hc/articles/360035392251).
