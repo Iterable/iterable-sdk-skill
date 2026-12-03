@@ -8,9 +8,9 @@ title: Embedded Messages with Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/49144129810324
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/embedded-messaging/embedded-messages-with-iterables-react-native-sdk/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: 88948a289f4214d375316e4cd8ab8dca1af22120
-fetched_at: 2026-10-19T10:21:47.491Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: 068c469bf532e7d722660f1afb00b99dc82be84e
+fetched_at: 2026-12-03T00:46:52.367Z
 summary: This article describes the steps you'll need to follow to use
   Iterable's React Native SDK to display embedded messages in your mobile app.
   It describes only the steps necessary to use embedded messaging. To learn
@@ -94,6 +94,14 @@ config.onEmbeddedMessageUpdate = () => {
 config.onEmbeddedMessagingDisabled = () => {
   // Called when embedded messaging is disabled
   console.warn('Embedded messaging has been disabled');
+};
+
+config.onEmbeddedMessagingSyncSucceeded = () => {
+  console.log('Embedded messaging sync succeeded');
+};
+
+config.onEmbeddedMessagingSyncFailed = (reason: string | null) => {
+  console.warn('Embedded messaging sync failed', reason);
 };
 
 // Initialize the SDK
@@ -236,6 +244,25 @@ To refresh the local cache of embedded messages, call:
 Iterable.embeddedManager.syncMessages();
 ```
 
+**Available in SDK version 4.0.0 or later.** You can pass optional placement
+IDs so the sync only asks for those placements:
+
+```ts
+Iterable.embeddedManager.syncMessages([123, 456]);
+```
+
+> [!WARNING]
+> **Android and scoped sync**
+>
+> On **Android**, calling `syncMessages` with only some placement IDs can
+> remove cached messages for other placements from the local cache. If your app uses
+> more than one placement, call `syncMessages()` with no arguments on Android so
+> every placement stays cached. On **iOS**, messages for placements you didn't
+> include in the request stay in the local cache.
+>
+> Check React Native SDK release notes when you upgrade; this behavior changes once
+> a React Native release picks up the Android fix.
+
 However, do not poll for new embedded messages at a regular interval.
 
 > [!NOTE]
@@ -275,9 +302,25 @@ config.onEmbeddedMessagingDisabled = () => {
 
 These callbacks are triggered:
 
-- `onEmbeddedMessageUpdate` – Called by the SDK to tell your app that embedded messages have been updated, and that you can grab the local queue and display them.  
-    
-- `onEmbeddedMessagingDisabled` – Called by the SDK when there's a failure fetching embedded messages from the server. Use this method to hide your embedded message display or show default content, as needed.
+- `onEmbeddedMessageUpdate` – Called by the SDK to tell your app that embedded messages
+  have been updated, and that you can grab the local queue and display them.
+
+- `onEmbeddedMessagingDisabled` – Called by the SDK when the server reports an inactive
+  subscription or an invalid API key. Other sync failures call `onEmbeddedMessagingSyncFailed`.
+  Use this method to hide your embedded message display or show default content, as needed.
+
+- `onEmbeddedMessagingSyncSucceeded` – **Available in SDK version 4.0.0 or later.**
+  Called when a network sync of embedded messages completes without error. On
+  Android, `onEmbeddedMessageUpdate` fires only when the local cache changes; on
+  iOS, it fires after every successful sync.
+
+- `onEmbeddedMessagingSyncFailed` – **Available in SDK version 4.0.0 or later.**
+  Called when a sync fails. Receives a reason string from native code, or `null`.
+
+> [!NOTE]
+> On **iOS**, an inactive subscription fires both `onEmbeddedMessagingDisabled`
+> and `onEmbeddedMessagingSyncFailed`. On **Android**, an inactive subscription or
+> an invalid API key fires only `onEmbeddedMessagingDisabled`.
 
 For example, in a React component:
 

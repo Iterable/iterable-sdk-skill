@@ -8,9 +8,9 @@ title: In-App Messages on Android
 source_url: https://support.iterable.com/hc/articles/360035537231
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/in-app-messages/in-app-messages-on-android/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: f3f2ca59be593169eec0e17b5c09e26ec331714e
-fetched_at: 2026-10-22T13:16:25.629Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: 3acd59c12208315adb88032286f5b40967d94de6
+fetched_at: 2026-12-03T00:46:29.796Z
 summary: By default, when an in-app message arrives from the server, the SDK
   automatically shows it if the app is in the foreground. If an in-app message
   is already showing when the new message arrives, the new message will be shown
@@ -118,6 +118,24 @@ inAppManager.showMessage(message, false)
 
 ```
 
+### Showing an in-app message from a background thread (SDK v3.11.2 and above)
+
+Starting with SDK version 3.11.2, you can call `showMessage` from any thread.
+The SDK always displays the message on the main thread:
+
+- When you call `showMessage` from the main thread, the SDK displays the
+  message, marks it as read, and, by default, consumes it before the call
+  returns.
+- When you call `showMessage` from a background thread, the SDK queues the
+  display on the main thread and returns right away. The SDK marks the message
+  as read and, by default, consumes it after the call returns, so don't check
+  the message's read state immediately after the call.
+
+In SDK versions 3.9.0 through 3.11.1, call `showMessage` from the main thread.
+In those versions, calling it from a background thread crashes the app with an
+`IllegalStateException` when the current activity isn't a `FragmentActivity`,
+such as a Jetpack Compose `ComponentActivity`.
+
 ## Handling in-app message buttons and links
 
 The SDK handles in-app message buttons and links as follows:
@@ -199,6 +217,11 @@ apps built fully with Jetpack Compose.
 
 No code changes are required to take advantage of this—just upgrade to SDK
 version 3.9.0 or later. (The host must still be an `Activity`.)
+
+If your app calls `showMessage` from a background thread, upgrade to SDK
+version 3.11.2 or later, or call `showMessage` from the main thread. For
+details, read
+[Showing an in-app message from a background thread](#showing-an-in-app-message-from-a-background-thread-sdk-v3-11-2-and-above).
 
 ### Controlling the HTML color scheme
 

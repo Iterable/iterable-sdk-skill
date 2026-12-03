@@ -8,9 +8,9 @@ title: Push Notifications with Iterable's React Native SDK
 source_url: https://iterable.zendesk.com/hc/articles/360046134871
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/push-notifications/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: cd2ea10bb40d789aed557a58d5946ab34fb682e5
-fetched_at: 2026-10-19T10:21:43.013Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: c87a7a2733ee4c404b0c65dcda999fda957ee58d
+fetched_at: 2026-12-03T00:46:48.261Z
 summary: Iterable's React Native SDK provides methods to track push
   notification-related events and to access a push notification's payload, as
   described below.
@@ -80,6 +80,11 @@ This example tracks a push notification open, associating it with campaign ID
 `12345`, template ID `67890`, message ID `0fc6657517c64014868ea2d15f23082b`, an
 indication that the app was not already running, and various pieces of contextual
 information.
+
+> [!NOTE]
+> On **Android**, earlier versions ignored the `appAlreadyRunning` argument you
+> passed to `trackPushOpenWithCampaignId` and always sent `false` to the native
+> SDK. As of React Native SDK 4.0.0, the SDK forwards your value.
 
 ## Getting the last push payload
 

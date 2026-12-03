@@ -8,9 +8,9 @@ title: Iterable's Android SDK
 source_url: https://support.iterable.com/hc/articles/360035019712
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-ios-and-android-sdks/android-sdk/index.md
-source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
-source_sha: f4492949645a7184c40283604c6cf01542eb1201
-fetched_at: 2026-12-02T17:03:19.253Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: 686901146eb401d93d660cc278fdc8b022456968
+fetched_at: 2026-12-03T00:46:29.449Z
 summary: This article describes how to install and configure Iterable's [Android
   SDK](https://github.com/Iterable/iterable-android-sdk).
 ---
@@ -89,9 +89,9 @@ dependencies to your application's `build.gradle`:
 
 ```groovy
 dependencies{
-    implementation 'com.iterable:iterableapi:3.11.1'
+    implementation 'com.iterable:iterableapi:3.11.2'
     // Optional, contains Inbox UI components:
-    implementation 'com.iterable:iterableapi-ui:3.11.1'
+    implementation 'com.iterable:iterableapi-ui:3.11.2'
     // Version 17.4.0+ is required for push notifications and in-app message features:
     implementation 'com.google.firebase:firebase-messaging:X.X.X' 
 }
@@ -766,6 +766,12 @@ existing `Fragment`-based rendering; apps that don't (such as those built fully
 with Jetpack Compose, using a `ComponentActivity`) automatically fall back to
 the `Dialog`-based renderer. As a result, in-app messages now display correctly
 in apps built fully with Jetpack Compose, with no additional setup.
+
+In versions 3.9.0 through 3.11.1, apps that don't host in-app messages in a
+`FragmentActivity` must call `showMessage` from the main thread, because
+calling it from a background thread crashes the app. Starting with version
+3.11.2, you can call `showMessage` from any thread. For details, read
+[Showing an in-app message from a background thread](https://support.iterable.com/hc/articles/360035537231#showing-an-in-app-message-from-a-background-thread-sdk-v3-11-2-and-above).
 
 #### New: `IterableInboxToolbarView` for the mobile inbox
 

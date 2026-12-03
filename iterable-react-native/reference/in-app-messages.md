@@ -8,9 +8,9 @@ title: In-App Messages with Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/360045714172
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/in-app-messages/index.md
-source_ref: 80c2226068f35b6fef335738f56a39f4f4b3d3ca
-source_sha: f822365093b9eefc336438d25401f26092c59e09
-fetched_at: 2026-10-22T13:16:41.825Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: d4f8c4cea931a29d249df77763c3d70b70fb6874
+fetched_at: 2026-12-03T00:46:48.589Z
 summary: Iterable's React Native SDK makes it possible to display in-app
   messages, customize them, and track events related to their usage.
 ---
@@ -75,7 +75,7 @@ that was passed to the SDK's `initialize` method.
 
   This example simply returns [`IterableInAppShowResponse.show`](#iterableinappshowresponse)
   for all incoming messages, indicating that the SDK should display them in
-  the app. Alternatively, you could specify `IterableInappShowResponse.skip`.
+  the app. Alternatively, you could specify `IterableInAppShowResponse.skip`.
 
 ## Getting the local queue of message
 
@@ -125,7 +125,8 @@ object) of an `Iterable` instance.
     "customPayload": {
       "promotion": "summer sale"
     },
-    "read": false
+    "read": false,
+    "jsonOnly": false
   }
   ```
 
@@ -177,7 +178,8 @@ instance.
     "customPayload": {
       "promotion": "summer sale"
     },
-    "read": false
+    "read": false,
+    "jsonOnly": false
   }
   ```
 
@@ -205,14 +207,13 @@ instance.
     message to close it.
   - On Android, starting with version [3.2.1](https://github.com/Iterable/react-native-sdk/releases/tag/3.2.1),
     it resolves with `null` if the user closes the message by tapping outside it.
-  - On Android, starting with version [3.2.1](https://github.com/Iterable/react-native-sdk/releases/tag/3.2.1), 
-    it rejects if the SDK can't find the message locally, or if the message ID is 
-    empty.
+  - It rejects if the SDK can't find the message locally, or if the message ID is 
+    empty. On Android, this applies starting with version [3.2.1](https://github.com/Iterable/react-native-sdk/releases/tag/3.2.1). On iOS, it applies starting with version [4.0.0](https://github.com/Iterable/react-native-sdk/releases/tag/4.0.0).
   - Otherwise, the `Promise` doesn't settle. This happens when the user closes the 
     message with the back button (Android) or without tapping a link (iOS), when 
-    the message is JSON-only, when the SDK can't find the message on iOS, and when 
-    the SDK can't display the message (for example, because another in-app message 
-    is already showing). Don't wait on this `Promise` to continue your app's flow.
+    the message is JSON-only, and when the SDK can't display the message (for 
+    example, because another in-app message is already showing). Don't wait on 
+    this `Promise` to continue your app's flow.
 
 - **Description:**
 
@@ -417,6 +418,14 @@ To display an in-app message in a custom way:
        return IterableInAppShowResponse.show
      }
    };
+    ```
+
+   For **JSON-only** campaigns (custom payload without Iterable HTML UI),
+   **`message.jsonOnly`** is **`true`**. For these messages, `inAppHandler` is
+   the delivery point: the SDK ignores the `show` or `skip` value you return and
+   consumes the message as soon as the handler returns (Android also marks it as
+   read). Read `message.customPayload` in the handler and keep what your own UI
+   needs. Step 4's consume call doesn't apply to JSON-only messages.
 
 3. Whenever your app decides to show the custom in-app message, render it with a
    custom interface of your own design. As a trivial example, this code uses an alert
@@ -426,7 +435,7 @@ To display an in-app message in a custom way:
    Alert.alert(message.customPayload.promotionTitle, message.customPayload.promotionText);
    ```
 
-4. Be sure to handle event tracking ([open](#tracking-in-app-message-opens, 
+4. Be sure to handle event tracking ([open](#tracking-in-app-message-opens),
    [click](#tracking-in-app-message-clicks), and [close](#tracking-in-app-message-closes))
    and to [consume the in-app message](#consuming-an-in-app-message) after the
    user views it.
@@ -602,4 +611,7 @@ or `skip`. [Source code](https://github.com/Iterable/react-native-sdk/blob/maste
 ### IterableInAppMessage
 
 A class that represents an in-app message. Contains various properties, such as
-`campaignId`, `templateId` and `customPayload`. [Source code](https://github.com/Iterable/react-native-sdk/blob/master/src/inApp/classes/IterableInAppMessage.ts).
+`campaignId`, `templateId`, `customPayload`, and **`jsonOnly`**
+(**Available in SDK version 4.0.0 or later**). When **`jsonOnly`** is **`true`**,
+the message is a JSON-only payload without Iterable HTML UI; use it together with
+`customPayload` for custom rendering. [Source code](https://github.com/Iterable/react-native-sdk/blob/master/src/inApp/classes/IterableInAppMessage.ts).

@@ -12,8 +12,8 @@ platform: android
 
 source:
   repo: Iterable/iterable-docs
-  ref: c3b011d3e6698cc6b92e7eea77d67f9d5fa2b106
-  ref_label: "master @ 2026-12-02"
+  ref: 7131391719931513009021a4427f73f393a4ac5f
+  ref_label: "master @ 2026-12-03"
 
 sdk:
   repo: Iterable/iterable-android-sdk

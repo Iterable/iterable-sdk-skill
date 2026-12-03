@@ -8,9 +8,9 @@ title: Managing User Identity with Iterable's React Native SDK
 source_url: https://iterable.zendesk.com/hc/articles/360045714152
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/managing-user-identity/index.md
-source_ref: 275e9063f5aa922a9c282d6d34a8aebec3d15448
-source_sha: d9c6d023a1405845d55aef9e6315f6e1dbecd905
-fetched_at: 2026-10-19T10:21:42.510Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: 3179e9a61beda1f8d7b172e34db7b8ccdf63d9a6
+fetched_at: 2026-12-03T00:46:48.004Z
 summary: As people use your mobile apps, you'll likely want to save data and
   events to their Iterable user profiles. Your marketing team can then use this
   data to send relevant, personalized messages.
@@ -205,22 +205,49 @@ the `Iterable` class.
 
 ## Signing out
 
-To tell the SDK that the current user has signed out, set `email` or `userId`
-(whichever is currently set) to `null`:
+### Signing out with `Iterable.logout()`
 
-```javascript
-Iterable.setEmail(null)
+Call `Iterable.logout()` to sign the current user out of the Iterable SDK. This
+method removes the JavaScript event listeners that `Iterable.initialize` set up,
+then clears identity by calling `Iterable.setEmail(null)` and
+`Iterable.setUserId(null)` so native code runs full logout cleanup on both
+platforms.
+
+> [!WARNING]
+> After `logout()`, the handlers in your `IterableConfig` (for example
+> `authHandler`, `urlHandler`, `inAppHandler`, `unknownUserHandler`, and the
+> embedded messaging callbacks) don't run. Call
+> `Iterable.initialize(apiKey, config)` again before you identify the next user.
+
+`logout()` clears both identifiers because, on iOS, `setEmail(null)` is a no-op
+when the user is identified only by `userId`, and `setUserId(null)` is a no-op
+when the user is identified only by `email`.
+
+Calling `logout()` when no user is signed in is safe.
+
+```typescript
+Iterable.logout();
 ```
-```javascript
-Iterable.setUserId(null)
-```
+
+### Disabling push for every user on the device
+
+**Available in SDK version 4.0.0 or later.**
+
+On **iOS**, `Iterable.disableDeviceForAllUsers()` disables this device's push
+token for every profile associated with the device, not only the active user.
+On **Android**, the call only logs a warning. Use
+`Iterable.disableDeviceForCurrentUser()` to disable push for the signed-in user.
+
+### Signing out manually
+
+You can still sign out by setting `email` or `userId` (whichever is currently
+set) to `null`.
 
 Assuming `IterableConfig.autoPushRegistration` is `true` (its default value),
-setting `email` or `userId` to `null` prevents Iterable from sending further push
+setting that identifier to `null` prevents Iterable from sending further push
 notifications to that user, for that app, on that device. On the user's Iterable
-profile, in the `devices` array, notice that `endpointEnabled` is `false` for the
-device in question.
+profile, in the `devices` array, `endpointEnabled` is `false` for that device.
 
 > [!TIP]
-> To manually disable push notifications to the device, call the static
-> `disableDeviceForCurrentUser` method on the `Iterable` class.
+> To disable push only for the current user without a full logout, call
+> `Iterable.disableDeviceForCurrentUser()`.

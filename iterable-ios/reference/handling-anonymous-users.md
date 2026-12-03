@@ -8,9 +8,9 @@ title: Handling Anonymous Users via API
 source_url: https://support.iterable.com/hc/articles/208499956
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/api/handling-anonymous-users/index.md
-source_ref: 9875968f907df280d7023b1f8f45ba0293940498
-source_sha: dce1b5d51ff199a29e8eae86e4a9b84f3cfde148
-fetched_at: 2026-10-22T10:00:08.188Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: 9d7ff6bc769f5ba7c579cbbd54650adf7e78f3b5
+fetched_at: 2026-12-03T00:46:45.086Z
 summary: There are many scenarios where you will have users that you need to
   track and connect with, but don't have their email address. This happens when
   you have mobile apps that don't require an email, SMS-first marketing, and
@@ -21,9 +21,11 @@ summary: There are many scenarios where you will have users that you need to
 > [!NOTE]
 > This article explains how to work with anonymous users using Iterable's APIs.
 > This is a manual approach — you manage placeholder IDs and profile merging
-> yourself through the API, without requiring Iterable's iOS, Android, or Web SDKs.
+> yourself through the API, without requiring Iterable's iOS, Android, Web, or
+> React Native SDKs.
 >
-> If your apps or website use Iterable's iOS, Android, or Web SDKs, consider
+> If your apps or website use Iterable's iOS, Android, Web, or React Native SDKs,
+> consider
 > [Unknown User Activation](https://support.iterable.com/hc/articles/38755339847188)
 > instead. Unknown User Activation automates profile creation, local data
 > replay, and profile merging. Marketers can define profile creation criteria

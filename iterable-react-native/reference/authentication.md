@@ -8,9 +8,9 @@ title: JWT Authentication with Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/43901001355412
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/authentication/index.md
-source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
-source_sha: d4bb1ac2dd25f4a4699653dac33e8145626347a7
-fetched_at: 2026-12-02T17:03:39.507Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: eec00af62473ffed912537e80d4944c7297cf8e2
+fetched_at: 2026-12-03T00:46:47.687Z
 summary: JSON Web Token (JWT) authentication adds an extra layer of security to
   your mobile app by requiring a cryptographically signed token for each API
   request. This helps prevent unauthorized access to your Iterable project and
@@ -65,8 +65,10 @@ To learn more about JWT-enabled API keys, read [JWT-Enabled API Keys](https://su
 
 Before implementing JWT authentication, you need:
 
-1. **Iterable's React Native SDK 2.2.0+** - JWT authentication requires version 
-2.2.0 or later of [@iterable/react-native-sdk](https://www.npmjs.com/package/@iterable/react-native-sdk).
+1. **Iterable's React Native SDK 2.2.0+** - JWT authentication requires version
+   2.2.0 or later of [@iterable/react-native-sdk](https://www.npmjs.com/package/@iterable/react-native-sdk).
+   Unknown User Activation needs 4.0.0 or later and additional configuration. See
+   [Unknown User Activation and JWT](#unknown-user-activation-and-jwt) below.
 2. **A JWT-enabled API key** - Create one in your Iterable project settings
    ([Integrations > API Keys](https://app.iterable.com/settings/apiKeys)).
 3. **A backend server** - To generate and sign JWTs for your mobile app.
@@ -208,6 +210,37 @@ config.authHandler = async () => {
 Iterable.initialize('YOUR_JWT_ENABLED_API_KEY', config);
 ```
 
+## Unknown User Activation and JWT
+
+When [Unknown User Activation](https://support.iterable.com/hc/articles/40078870805396)
+creates a new unknown user, native code calls `unknownUserHandler` with the
+generated `userId` before identity has switched for JWT. `authHandler` runs
+right after, without that ID as a parameter.
+
+Store the `userId` from `unknownUserHandler` synchronously (for example, in a
+module-level variable). In `authHandler`, read and clear that pending value
+first. Then fall back to `Iterable.getUserId()` for refreshes and for known
+users identified by `userId`. For users identified by email, `getUserId()`
+returns `null`, so fall back to `Iterable.getEmail()` and mint the JWT for the
+email. Don't call `Iterable.getUserId()` inside `unknownUserHandler`.
+
+Full setup steps, consent, and config fields are in
+[Configure the React Native SDK](https://support.iterable.com/hc/articles/55556193117972).
+
+## Reading the current JWT from native code
+
+**Available in SDK version 4.0.0 or later.**
+
+To read the JWT currently held by the native SDK for the signed-in user, call
+`getAuthToken` on `Iterable.authManager`. This returns `Promise<string | null>`.
+
+```typescript
+const token = await Iterable.authManager.getAuthToken();
+```
+
+Use this when you need to inspect or forward the active token. Prefer letting the
+SDK request tokens through `authHandler` for normal API traffic.
+
 ## When the authHandler is called
 
 The SDK automatically calls your `authHandler` in the following scenarios:
@@ -216,6 +249,7 @@ The SDK automatically calls your `authHandler` in the following scenarios:
 2. **Email updates** - When you call `updateEmail()` to change a user's email
 3. **Token refresh** - Before the current JWT expires (based on `expiringAuthTokenRefreshPeriod`)
 4. **Token invalidation** - When Iterable's API returns a 401 error with an `InvalidJwtPayload` error code
+5. **Unknown User Activation** - When Unknown User Activation creates a new unknown user (4.0.0+)
 
 > [!NOTE]
 > The SDK includes automatic retry logic. If a request fails with a 401 error,

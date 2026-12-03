@@ -8,9 +8,9 @@ title: Installing Iterable's React Native SDK
 source_url: https://support.iterable.com/hc/articles/360045714132
 source_repo: Iterable/iterable-docs
 source_path: docs/developer-and-api-docs/iterables-react-native-sdk/installing/index.md
-source_ref: 84c7a6ae32bb7b8a7a6d2b9cf3e7da7ae1267300
-source_sha: b793da58d9fad1861f5dc0d183e46b581ccd65e2
-fetched_at: 2026-12-02T17:03:39.174Z
+source_ref: 7131391719931513009021a4427f73f393a4ac5f
+source_sha: b52214d173940e523cc48e585b9b89b589a48cf0
+fetched_at: 2026-12-03T00:46:47.386Z
 summary: This article describes how to install Iterable's React Native SDK in
   your React Native apps, and how to configure your iOS and Android apps to
   support Iterable features like push notifications and in-app messages.
@@ -172,7 +172,7 @@ that has been configured to use the SDK.
 ## Encrypted data
 
 Starting with version [1.3.7](https://github.com/Iterable/react-native-sdk/releases/tag/1.3.7),
-Iterable’s React Native SDK, as a privacy enhancement, includes support for
+Iterable's React Native SDK, as a privacy enhancement, includes support for
 encrypting some data stored at rest.
 
 Which data gets encrypted depends on mobile platform, since Iterable's React
@@ -181,6 +181,25 @@ information, read about:
 
 - [Encrypted data in Iterable's iOS SDK](https://support.iterable.com/hc/articles/360035018152#encrypted-data)
 - [Encrypted data in Iterable's Android SDK](https://support.iterable.com/hc/articles/360035019712#encrypted-data)
+
+**Available in SDK version 4.0.0 or later.** These `IterableConfig` fields
+relate to how the Android SDK encrypts data at rest:
+
+- `keychainEncryption` (Android only, default `true`)  
+  When `true`, the Android native SDK encrypts personally identifiable
+  information (PII), such as email, userId, and auth token, before it stores
+  them in the app's SharedPreferences. When `false`, that data is stored
+  unencrypted. iOS always uses the system Keychain and ignores this flag.
+
+- `decryptionFailureHandler` (Android only)  
+  Optional callback, `(failure: IterableDecryptionFailure) => void`, that runs
+  when the Android SDK can't decrypt stored PII. `failure` has an optional
+  `message` string. Before the callback runs, native code clears stored PII,
+  turns off encryption for the device, and expects the user to sign in again.
+  Setting this on iOS has no effect.
+
+- `encryptionEnforced` (deprecated)  
+  Has no effect on any platform. Use `keychainEncryption` instead.
 
 ## Instructions
 
@@ -200,8 +219,8 @@ npm install @iterable/react-native-sdk
 ```
 
 > [!NOTE]
-> The latest version of Iterable's React Native SDK (`2.1.0` and later) provides
-> full compatibility with React Native's New Architecture.
+> Iterable's React Native SDK `2.1.0` and later provides full compatibility with
+> React Native's New Architecture.
 
 If your app will use a mobile inbox, install the [React Native Webview](https://www.npmjs.com/package/react-native-webview) 
 package with one of these commands:
@@ -636,27 +655,73 @@ following parameters:
     embedded messaging, see [Embedded Messages with Iterable's React Native SDK](https://support.iterable.com/hc/articles/49144129810324).
 
   - `onEmbeddedMessageUpdate` - **Available in SDK version 2.3.0 or later** - A callback 
-    function that is called when embedded messages are updated. This callback is 
-    triggered when the local cache of embedded messages changes, such as when new 
-    messages arrive or existing messages are removed.
+    function that is called when embedded messages are updated. On Android, this 
+    callback is triggered only when the local cache of embedded messages changes, 
+    such as when new messages arrive or existing messages are removed. On iOS, it 
+    is triggered after every successful sync.
   
   - `onEmbeddedMessagingDisabled` - **Available in SDK version 2.3.0 or later** - A 
-    callback function that is called when embedded messaging is disabled. This 
-    callback is triggered when embedded messaging becomes unavailable, which can 
-    happen due to configuration issues or API errors.
+    callback function that is called when the server reports an inactive 
+    subscription or an invalid API key. Other sync failures call 
+    `onEmbeddedMessagingSyncFailed`.
 
-  - `androidWakeDelayMs` - **Available in SDK version 3.1.0or later** - On Android, the
-    number of milliseconds the SDK waits after a deep link wakes the app, before
-    it invokes `urlHandler` (defaults to `1000`). Set this to `0` to dispatch
-    synchronously.
+  - `onEmbeddedMessagingSyncSucceeded` - **Available in SDK version 4.0.0 or later** -
+    A callback the SDK invokes when an embedded messaging sync finishes without
+    error. Distinct from `onEmbeddedMessageUpdate`, which on Android fires only
+    when the local cache changes.
 
-  - `authCallbackTimeoutMs` - **Available in SDK version 3.1.0or later** - The number of
+  - `onEmbeddedMessagingSyncFailed` - **Available in SDK version 4.0.0 or later** -
+    A callback the SDK invokes when an embedded messaging sync fails. Receives a
+    reason string from native code, or `null` when none is available.
+
+  - `androidWakeDelayMs` - **Available in SDK version 3.1.0 or later** -
+    On Android, the number of milliseconds the SDK waits after a deep link wakes
+    the app, before it invokes `urlHandler` (defaults to `1000`). Set this to `0`
+    to dispatch synchronously.
+
+  - `authCallbackTimeoutMs` - **Available in SDK version 3.1.0 or later** - The number of
     milliseconds the SDK waits on the auth callback before it gives up on your
     `authHandler` (defaults to `6000`). This is a safety-net fallback only: the
     SDK resolves as soon as the native auth success or failure event arrives, and
     this timeout applies only when no such event arrives within the configured
     window. The default comfortably exceeds a typical mobile auth round-trip while
     staying below the native 30-second auth latch on both iOS and Android.
+
+  - `enableUnknownUserActivation` - **Available in SDK version 4.0.0 or later** -
+    When `true`, and after the visitor gives consent through
+    `Iterable.setVisitorUsageTracked(true)`, the native SDK stores and processes
+    events for unidentified users as part of Unknown User Activation. Defaults to
+    `false`. See
+    [Configure the React Native SDK](https://support.iterable.com/hc/articles/55556193117972).
+
+  - `eventThresholdLimit` - **Available in SDK version 4.0.0 or later** - Maximum
+    number of visitor-side events kept locally before profile creation or
+    identification (default `100`).
+
+  - `enableForegroundCriteriaFetch` - **Available in SDK version 4.0.0 or later** -
+    When `true` (default), the SDK may refetch unknown user criteria when the app
+    enters the foreground.
+
+  - `identityResolution` - **Available in SDK version 4.0.0 or later** - Default
+    behavior for `setEmail` and `setUserId` when Unknown User Activation and visitor
+    tracking are enabled. Use the exported `IterableIdentityResolution` type.
+    Object shape:
+
+    - `replayOnVisitorToKnown` (default `true`)
+    - `mergeOnUnknownToKnown` (default `true`)
+
+  - `unknownUserHandler` - **Available in SDK version 4.0.0 or later** - Callback
+    `(userId: string) => void` when native code creates a generated unknown user ID.
+    For JWT flows, store `userId` synchronously here for use inside `authHandler`.
+    Do not call `Iterable.getUserId()` inside this callback.
+
+  - `keychainEncryption` - **Available in SDK version 4.0.0 or later** -
+    Android only (default `true`). See [Encrypted data](#encrypted-data).
+
+  - `decryptionFailureHandler` - **Available in SDK version 4.0.0 or later** -
+    Android only. See [Encrypted data](#encrypted-data).
+
+  - `encryptionEnforced` - **Deprecated**. Has no effect. Use `keychainEncryption`.
 
 #### Example SDK configuration
 
@@ -687,6 +752,11 @@ Iterable.initialize('<YOUR_API_KEY>', config);
 > You may `await` the call for API symmetry, but the returned promise does not
 > gate SDK readiness on any async work and should not be treated as an "SDK
 > ready" signal or as an init-success/failure channel.
+>
+> **Exception (visitor usage tracking):** `Iterable.setVisitorUsageTracked` does
+> nothing, and `Iterable.getVisitorUsageTracked` resolves to `false`, until
+> `Iterable.initialize` has resolved. Call visitor consent only after init
+> finishes.
 >
 > If you observe an error or a long delay around `Iterable.initialize` on
 > versions of the SDK before this contract was fixed, the source is the first
@@ -767,6 +837,33 @@ contact Iterable Support.
 Here are some instructions that describe how to upgrade from earlier versions of
 Iterable's React Native SDK.
 
+### Upgrading to version 4.0.0
+
+Version 4.0.0 adds Unknown User Activation, new `IterableConfig` fields, embedded
+sync callbacks, JSON-only in-app metadata, and Android encryption controls. The
+new APIs are additive. Opt in to Unknown User Activation with
+`enableUnknownUserActivation` and visitor consent.
+
+Version 4.0.0 includes one breaking change. Inbox HTML messages no longer
+forward unknown `iterable://` links to `urlHandler`. The `iterable://` scheme is
+reserved for `iterable://delete` and `iterable://dismiss`, and any other
+`iterable://` link closes the message and calls no handler. If your inbox
+messages use other `iterable://` links, switch them as follows:
+
+- For custom actions, use `action://name`, which calls `customActionHandler`.
+- For deep links, use your app's own scheme, which calls `urlHandler`.
+
+In inbox messages, `http` and `https` links open with `Linking.openURL` and
+don't call `urlHandler`.
+
+The release pins **Iterable's iOS SDK** [6.7.5](https://github.com/Iterable/iterable-swift-sdk/releases/tag/6.7.5)
+and **Iterable's Android SDK** [3.10.1](https://github.com/Iterable/iterable-android-sdk/releases/tag/3.10.1).
+
+For Unknown User Activation, read
+[Configure the React Native SDK](https://support.iterable.com/hc/articles/55556193117972).
+For a full list of changes, read
+[Release Notes - Iterable's React Native SDK](https://support.iterable.com/hc/articles/360045714352).
+
 ### Upgrading to version 3.2.1
 
 Version 3.2.1 of Iterable's React Native SDK is a hotfix for 3.2.0, which is
@@ -774,12 +871,17 @@ deprecated because its Android module doesn't compile. If you're upgrading from
 3.1.0 or earlier, skip 3.2.0 and upgrade directly to 3.2.1.
 
 Compared to 3.1.0, the underlying native SDKs are now:
+
 - **iOS SDK**: [6.7.5](https://github.com/Iterable/iterable-swift-sdk/releases/tag/6.7.5)
 - **Android SDK**: [3.10.1](https://github.com/Iterable/iterable-android-sdk/releases/tag/3.10.1)
 
-On iOS, unknown user activation is now off. Versions 2.2.0 through 3.1.0 pinned
-iOS SDK versions where `enableUnknownUserActivation` defaulted to `true`. On Android,
-`androidx.work:work-runtime:2.9.0` is now a transitive dependency.
+On iOS, the pinned **6.7.5** native SDK defaults `enableUnknownUserActivation` to
+`false` (that default changed in iOS SDK
+[6.7.1](https://github.com/Iterable/iterable-swift-sdk/releases/tag/6.7.1)).
+Older React Native releases had pinned iOS builds with a `true` default while the
+JavaScript layer still could not set this flag. **4.0.0** adds that control; see
+[Configure the React Native SDK](https://support.iterable.com/hc/articles/55556193117972).
+On Android, `androidx.work:work-runtime:2.9.0` is now a transitive dependency.
 
 This version also fixes Android crashes in `Iterable.inAppManager.showMessage`
 and when marking a message as read after it has left the native queue. No code
