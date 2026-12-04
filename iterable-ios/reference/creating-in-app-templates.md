@@ -8,9 +8,9 @@ title: Creating In-App Templates
 source_url: https://support.iterable.com/hc/articles/360044425951
 source_repo: Iterable/iterable-docs
 source_path: docs/sending-messages-by-channel/in-app/creating-in-app-templates/index.md
-source_ref: d5c21d54e8ce11c4c27d2527d17d6abb07c52835
-source_sha: 6909e09d508d03fb149a31a046e38297299232bb
-fetched_at: 2026-12-02T18:48:03.824Z
+source_ref: 505f0b40e6b96df04443a9d2b5ee6019fc48b108
+source_sha: ffd5f923bb5d7ac69416ffeff66689da42fe50ad
+fetched_at: 2026-12-04T23:54:42.689Z
 summary: In-app templates are message blueprints that you can reuse across
   multiple in-app message campaigns, which users can view as they're using your
   mobile apps or websites. They can contain text, buttons, links, and images,
@@ -378,7 +378,7 @@ Here are other things you can do in design mode:
 - Send a copy of the in-app message to yourself or other internal users, with the 
   **Send test message** dropdown menu. On this menu, you can choose **To yourself**, 
   **To an internal list**, **As random users**, or **To another address**. 
-  For more info, read [Sending Test Messages](https://support.iterable.com/hc/articles/360044426191).
+  For more info, read [Sending Test Messages (Proofs)](https://support.iterable.com/hc/articles/360044426191).
 
 - Copy the template to the current or another project, by opening the overflow 
   menu (three dots) and choosing **Make a copy**. 
@@ -506,24 +506,13 @@ To preview an in-app message template with user data:
 For more information on previewing templates with data, check out 
 [Previewing a Template with User Data](https://support.iterable.com/hc/articles/115002807783).
 
-### Sending a test message
+### Testing a template
 
-After setting up your template, designing its content, and previewing it with 
-user data, it's always a good idea to send yourself (and other internal users)
-some test messages. This way, you can validate the message from the perspective
-of your users.
+After designing your template, it's a good idea to send yourself and other
+internal users some proofs. This validates the message from the perspective
+of your recipients.
 
-To send a copy of the in-app messages to yourself or another internal user, open
-the template and open up design mode. Then, use the **Send test message**
-dropdown menu and choose **To yourself**, **To an internal list**, 
-**As random users**, or **To another address**. For more info about these options, 
-read [Sending Test Messages](https://support.iterable.com/hc/articles/360044426191).
-
-![Send a test message](https://support.iterable.com/hc/article_attachments/9922907140884/send-test-message.png "Send a test message")
-
-> [!NOTE]
-> To prevent you from accidentally a proof to a production list, these sends are 
-> capped at 50 users.
+To learn how, see [Sending Test Messages (Proofs)](https://support.iterable.com/hc/articles/360044426191).
 
 ## Sending an in-app message campaign
 

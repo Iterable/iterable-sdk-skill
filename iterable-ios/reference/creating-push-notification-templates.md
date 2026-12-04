@@ -8,9 +8,9 @@ title: Creating Push Notification Templates
 source_url: https://support.iterable.com/hc/articles/360044425971
 source_repo: Iterable/iterable-docs
 source_path: docs/sending-messages-by-channel/push-notification/creating-push-notification-templates/index.md
-source_ref: d5c21d54e8ce11c4c27d2527d17d6abb07c52835
-source_sha: c12029db8765c57b600ac00543d37be964542a43
-fetched_at: 2026-12-02T18:48:00.910Z
+source_ref: 505f0b40e6b96df04443a9d2b5ee6019fc48b108
+source_sha: 5da9926c62ce08222e06c34423a6c47c6c495657
+fetched_at: 2026-12-04T23:54:40.010Z
 summary: "[Push
   Notification](https://support.iterable.com/hc/articles/360035079872) templates
   are reusable message blueprints that you can send in campaigns and journeys to
@@ -419,22 +419,13 @@ Before sending a push notification, it can be helpful to preview how it
 appears on both iOS and Android devices. To do this, in the template's **Design** 
 area, click the iOS and Android buttons below the device preview.
 
-### Sending test messages
+### Testing a template
 
-After setting up your template, designing its content, and previewing it with 
-user data, it's always a good idea to send yourself (and other internal users)
-some test messages. This way, you can validate the message from the perspective
-of your users.
+After designing your template, it's a good idea to send yourself and other
+internal users some proofs. This validates the message from the perspective
+of your recipients.
 
-To send a copy of the push notifications to yourself or another internal user,
-open the template and open up design mode. Then, use the **Send test messsage** 
-dropdown menu and choose **To yourself**, **To an internal list**, **As random users**,
-or **To another address**. 
-
-To prevent you from accidentally sending a test message to a production list,
-these sends are capped at 50 users.
-
-For more information, read [Sending Test Messages](https://support.iterable.com/hc/articles/360044426191).
+To learn how, see [Sending Test Messages (Proofs)](https://support.iterable.com/hc/articles/360044426191).
 
 > [!NOTE]
 > The user receiving a test message must have a `devices` array associated with 
