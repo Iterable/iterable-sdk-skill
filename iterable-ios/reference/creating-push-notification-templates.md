@@ -8,9 +8,9 @@ title: Creating Push Notification Templates
 source_url: https://support.iterable.com/hc/articles/360044425971
 source_repo: Iterable/iterable-docs
 source_path: docs/sending-messages-by-channel/push-notification/creating-push-notification-templates/index.md
-source_ref: 505f0b40e6b96df04443a9d2b5ee6019fc48b108
-source_sha: 5da9926c62ce08222e06c34423a6c47c6c495657
-fetched_at: 2026-12-04T23:54:40.010Z
+source_ref: b222b6331c717e961a0b76487972c9910ae7522a
+source_sha: f2fbc3f8d4e7f598bcff90f0df90b03c423385a9
+fetched_at: 2026-12-09T22:07:40.198Z
 summary: "[Push
   Notification](https://support.iterable.com/hc/articles/360035079872) templates
   are reusable message blueprints that you can send in campaigns and journeys to
@@ -240,7 +240,7 @@ The content of your push notification.
 > To generate variations of your text in the **Title** or **Body** field, type
 > text as you normally would (minimum, 10 characters), click **Iterate** icon in
 > the bottom corner of the text field (pink star), and select from the list or
-> click **Try Again**. See [Using Copy Assist](https://support.iterable.com/hc/articles/17172997847572#using-copy-assist).
+> click **Try Again**. See [Using Nova's Campaign Agent](https://support.iterable.com/hc/articles/17172997847572#using-nova-s-campaign-agent).
 
 ### Media URL
 

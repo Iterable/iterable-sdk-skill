@@ -8,8 +8,8 @@ platform: ios
 
 source:
   repo: Iterable/iterable-docs
-  ref: 505f0b40e6b96df04443a9d2b5ee6019fc48b108
-  ref_label: "master @ 2026-12-04"
+  ref: b222b6331c717e961a0b76487972c9910ae7522a
+  ref_label: "master @ 2026-12-09"
 
 sdk:
   repo: Iterable/iterable-swift-sdk
